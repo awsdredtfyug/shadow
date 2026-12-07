@@ -1,0 +1,39 @@
+name: Build Shadow Launcher
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        working-directory: gui
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Enable Windows
+        run: flutter config --enable-windows-desktop
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Shadow Launcher
+        run: flutter build windows --release
+
+      - name: Upload Shadow Launcher
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shadow-Launcher-V2
+          path: gui/build/windows/x64/runner/Release/
