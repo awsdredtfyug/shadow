@@ -6,13 +6,13 @@ import 'package:get/get.dart';
 import 'package:reboot_launcher/src/pager/page_type.dart';
 import 'package:reboot_launcher/src/messenger/overlay.dart';
 import 'package:reboot_launcher/src/page/backend_page.dart';
-import 'package:reboot_launcher/src/page/browser_page.dart';
 import 'package:reboot_launcher/src/page/host_page.dart';
 import 'package:reboot_launcher/src/page/info_page.dart';
 import 'package:reboot_launcher/src/pager/abstract_page.dart';
 import 'package:reboot_launcher/src/page/library_page.dart';
 import 'package:reboot_launcher/src/page/play_page.dart';
 import 'package:reboot_launcher/src/page/settings_page.dart';
+import 'package:reboot_launcher/src/page/shop_page.dart';
 import 'package:reboot_launcher/src/messenger/info_bar_area.dart';
 
 final StreamController<void> pagesController = StreamController.broadcast();
@@ -22,7 +22,7 @@ final List<AbstractPage> pages = [
   const PlayPage(),
   const LibraryPage(),
   const HostPage(),
-  const BrowsePage(),
+  const ShopPage(),
   const BackendPage(),
   const InfoPage(),
   const SettingsPage()

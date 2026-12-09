@@ -23,6 +23,7 @@ class DownloadVersionDialog extends StatefulWidget {
 }
 
 class _DownloadVersionDialogState extends State<DownloadVersionDialog> {
+  static const String _kFortnite1241Artwork = "assets/images/fortnite_12_41.jpg";
   final GameController _gameController = Get.find<GameController>();
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _pathController = TextEditingController();
@@ -212,6 +213,20 @@ class _DownloadVersionDialogState extends State<DownloadVersionDialog> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (_build.value?.gameVersion.toLowerCase().contains("12.41") == true)
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.asset(
+              _kFortnite1241Artwork,
+              width: double.infinity,
+              height: 128,
+              fit: BoxFit.cover,
+            ),
+          ),
+
+        if (_build.value?.gameVersion.toLowerCase().contains("12.41") == true)
+          const SizedBox(height: 12),
+
         Align(
           alignment: Alignment.centerLeft,
           child: Text(

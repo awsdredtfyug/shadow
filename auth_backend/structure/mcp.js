@@ -5,7 +5,20 @@ const path = require("path");
 const iniparser = require("ini");
 const config = iniparser.parse(fs.readFileSync(path.join(__dirname, "..", "Config", "config.ini")).toString());
 const functions = require("./functions.js");
-const catalog = functions.getItemShop();
+const catalogConfigPath = path.join(__dirname, "..", "Config", "catalog_config.json");
+let catalogData = functions.getItemShop();
+let catalogConfigModifiedAt = fs.statSync(catalogConfigPath).mtimeMs;
+const catalog = new Proxy({}, {
+    get: (target, property) => {
+        const modifiedAt = fs.statSync(catalogConfigPath).mtimeMs;
+        if (modifiedAt != catalogConfigModifiedAt) {
+            catalogData = functions.getItemShop();
+            catalogConfigModifiedAt = modifiedAt;
+        }
+
+        return catalogData[property];
+    }
+});
 
 express.use((req, res, next) => {
     if (!req.query.profileId && req.originalUrl.toLowerCase().startsWith("/fortnite/api/game/v2/profile/")) {

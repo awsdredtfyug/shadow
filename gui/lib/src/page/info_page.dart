@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:reboot_launcher/src/pager/page_type.dart';
 import 'package:reboot_launcher/src/util/translations.dart';
 import 'package:reboot_launcher/src/tile/setting_tile.dart';
-import 'package:reboot_launcher/src/message/onboard.dart';
 import 'package:reboot_launcher/src/pager/abstract_page.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
@@ -34,7 +33,6 @@ class _InfoPageState extends AbstractPageState<InfoPage> {
   @override
   List<SettingTile> get settings => [
     _discord,
-    _tutorial,
     _reportBug
   ];
 
@@ -47,18 +45,6 @@ class _InfoPageState extends AbstractPageState<InfoPage> {
       content: Button(
         onPressed: () => launchUrlString(_kReportBugUrl),
         child: Text(translations.settingsUtilsBugReportContent),
-      )
-  );
-
-  SettingTile get _tutorial => SettingTile(
-      icon: Icon(
-          FluentIcons.chat_help_24_regular
-      ),
-      title: Text(translations.infoVideoName),
-      subtitle: Text(translations.infoVideoDescription),
-      content: Button(
-          onPressed: () => startOnboarding(),
-          child: Text(translations.infoVideoContent)
       )
   );
 

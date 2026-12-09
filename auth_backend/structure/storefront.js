@@ -1,7 +1,6 @@
 const Express = require("express");
 const express = Express.Router();
 const functions = require("./functions.js");
-const catalog = functions.getItemShop();
 const keychain = require("./../responses/keychain.json");
 
 express.get("/fortnite/api/storefront/v2/catalog", async (req, res) => {
@@ -9,7 +8,7 @@ express.get("/fortnite/api/storefront/v2/catalog", async (req, res) => {
         return res.status(404).end();
     }
 
-    res.json(catalog);
+    res.json(functions.getItemShop());
 })
 
 express.get("/fortnite/api/storefront/v2/keychain", async (req, res) => {

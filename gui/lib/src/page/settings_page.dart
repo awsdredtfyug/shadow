@@ -51,7 +51,6 @@ class _SettingsPageState extends AbstractPageState<SettingsPage> {
   @override
   List<Widget> get settings => [
     _language,
-    _theme,
     _internalFiles,
     _installationDirectory,
   ];
@@ -314,23 +313,6 @@ class _SettingsPageState extends AbstractPageState<SettingsPage> {
     return locale;
   }
 
-  SettingTile get _theme => SettingTile(
-      icon: Icon(
-          FluentIcons.dark_theme_24_regular
-      ),
-      title: Text(translations.settingsUtilsThemeName),
-      subtitle: Text(translations.settingsUtilsThemeDescription),
-      content: Obx(() => DropDownButton(
-          onOpen: () => inDialog = true,
-          onClose: () => inDialog = false,
-          leading: Text(_settingsController.themeMode.value.title),
-          items: ThemeMode.values.map((themeMode) => MenuFlyoutItem(
-              text: Text(themeMode.title),
-              onPressed: () => _settingsController.themeMode.value = themeMode
-          )).toList()
-      ))
-  );
-
   SettingTile get _installationDirectory => SettingTile(
       icon: Icon(
           FluentIcons.folder_24_regular
@@ -342,17 +324,4 @@ class _SettingsPageState extends AbstractPageState<SettingsPage> {
         child: Text(translations.settingsUtilsInstallationDirectoryContent),
       )
   );
-}
-
-extension _ThemeModeExtension on ThemeMode {
-  String get title {
-    switch(this) {
-      case ThemeMode.system:
-        return translations.system;
-      case ThemeMode.dark:
-        return translations.dark;
-      case ThemeMode.light:
-        return translations.light;
-    }
-  }
 }

@@ -1,5 +1,7 @@
 const XMLBuilder = require("xmlbuilder");
 const uuid = require("uuid");
+const fs = require("fs");
+const path = require("path");
 
 async function sleep(ms) {
     await new Promise((resolve, reject) => {
@@ -69,7 +71,8 @@ function GetVersionInfo(req) {
 
 function getItemShop() {
     const catalog = JSON.parse(JSON.stringify(require("./../responses/catalog.json")));
-    const CatalogConfig = require("./../Config/catalog_config.json");
+    const configPath = path.join(__dirname, "..", "Config", "catalog_config.json");
+    const CatalogConfig = JSON.parse(fs.readFileSync(configPath, "utf8"));
 
     try {
         for (var value in CatalogConfig) {

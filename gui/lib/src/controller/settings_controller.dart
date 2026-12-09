@@ -17,8 +17,6 @@ class SettingsController extends GetxController {
 
   late final GetStorage? _storage;
   late final RxString language;
-  late final Rx<ThemeMode> themeMode;
-  late final RxBool firstRun;
   late double width;
   late double height;
   late double? offsetX;
@@ -30,12 +28,8 @@ class SettingsController extends GetxController {
     height = _storage?.read("height") ?? kDefaultWindowHeight;
     offsetX = _storage?.read("offset_x");
     offsetY = _storage?.read("offset_y");
-    themeMode = Rx(ThemeMode.values.elementAt(_storage?.read("theme") ?? 0));
-    themeMode.listen((value) => _storage?.write("theme", value.index));
     language = RxString(_storage?.read("language") ?? currentLocale);
     language.listen((value) => _storage?.write("language", value));
-    firstRun = RxBool(_storage?.read("first_run_tutorial") ?? true);
-    firstRun.listen((value) => _storage?.write("first_run_tutorial", value));
   }
 
   void saveWindowSize(Size size) {

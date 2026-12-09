@@ -30,14 +30,12 @@ class _ProfileWidgetState extends State<ProfileWidget> {
             setState(() {});
           }
         },
-        builder: (context, states) => Container(
+        builder: (context, _) => Container(
+          margin: const EdgeInsets.all(10.0),
           decoration: BoxDecoration(
-              color: ButtonThemeData.uncheckedInputColor(
-                FluentTheme.of(context),
-                states,
-                transparentWhenNone: true,
-              ),
-              borderRadius: BorderRadius.all(Radius.circular(6.0))
+              color: const Color(0xFF1A171D),
+              border: Border.all(color: const Color(0x22FF4F9A)),
+              borderRadius: const BorderRadius.all(Radius.circular(12.0))
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(

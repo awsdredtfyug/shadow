@@ -29,6 +29,7 @@ class LibraryPage extends AbstractPage {
 }
 
 class _LibraryPageState extends AbstractPageState<LibraryPage> {
+  static const String _kFortnite1241Artwork = "assets/images/fortnite_12_41.jpg";
   final GameController _gameController = Get.find<GameController>();
 
   @override
@@ -175,16 +176,31 @@ class _LibraryPageState extends AbstractPageState<LibraryPage> {
     bool selected,
   ) {
     final theme = FluentTheme.of(context);
+    final featured = "${version.name} ${version.gameVersion}"
+        .toLowerCase()
+        .contains("12.41");
     return HoverButton(
       onPressed: () => _gameController.selectedVersion.value = version,
       builder: (context, states) => Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: ButtonThemeData.uncheckedInputColor(
-            theme,
-            states,
-            transparentWhenNone: true,
-          ),
+          color: featured
+              ? null
+              : ButtonThemeData.uncheckedInputColor(
+                  theme,
+                  states,
+                  transparentWhenNone: true,
+                ),
+          image: featured
+              ? const DecorationImage(
+                  image: AssetImage(_kFortnite1241Artwork),
+                  fit: BoxFit.cover,
+                  colorFilter: ColorFilter.mode(
+                    Color(0x99000000),
+                    BlendMode.darken,
+                  ),
+                )
+              : null,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
             color: selected

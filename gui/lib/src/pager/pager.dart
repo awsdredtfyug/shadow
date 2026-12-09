@@ -358,9 +358,7 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
   );
 
   Widget _buildBodyHeader() {
-    final themeMode = _settingsController.themeMode.value;
-    final inactiveColor = themeMode == ThemeMode.dark
-        || (themeMode == ThemeMode.system && isDarkMode) ? Colors.grey[60] : Colors.grey[100];
+    final inactiveColor = Colors.grey[60];
     return Align(
       alignment: Alignment.centerLeft,
       child: StreamBuilder(
@@ -435,10 +433,11 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
   }
 
   Widget _buildLateralView() => Container(
-    width: 270,
+    width: 250,
     decoration: BoxDecoration(
+      color: const Color(0xFF111014),
       border: Border(
-        right: BorderSide(color: Colors.grey.withOpacity(0.2)),
+        right: BorderSide(color: const Color(0xFFFF4F9A).withOpacity(0.18)),
       ),
     ),
     child: Column(
@@ -492,14 +491,16 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
           }
         },
         builder: (context, states) => Obx(() => Container(
-          height: 36,
+          height: 42,
           decoration: BoxDecoration(
-              color: ButtonThemeData.uncheckedInputColor(
-                FluentTheme.of(context),
-                pageIndex.value == index ? {WidgetState.hovered} : states,
-                transparentWhenNone: true,
-              ),
-              borderRadius: BorderRadius.all(Radius.circular(6.0))
+              color: pageIndex.value == index
+                  ? const Color(0x33FF4F9A)
+                  : ButtonThemeData.uncheckedInputColor(
+                      FluentTheme.of(context),
+                      states,
+                      transparentWhenNone: true,
+                    ),
+              borderRadius: const BorderRadius.all(Radius.circular(10.0))
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(
@@ -522,9 +523,7 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
                 const SizedBox(width: 5),
                 SizedBox.square(
                   dimension: 24,
-                  child: page.type == PageType.library
-                      ? const Icon(fluentIcons.FluentIcons.folder_24_regular)
-                      : Image.asset(page.iconAsset),
+                  child: _pageIcon(page),
                 ),
                 const SizedBox(width: 12.0),
                 Text(page.name)
@@ -584,9 +583,7 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
   List<AutoSuggestBoxItem<PageSuggestion>> get _suggestedItems => pages.mapMany((page) {
     final pageIcon = SizedBox.square(
         dimension: 24,
-        child: page.type == PageType.library
-            ? const Icon(fluentIcons.FluentIcons.folder_24_regular)
-            : Image.asset(page.iconAsset)
+        child: _pageIcon(page)
     );
     final results = <AutoSuggestBoxItem<PageSuggestion>>[];
     results.add(AutoSuggestBoxItem(
@@ -600,6 +597,16 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
     ));
     return results;
   }).toList();
+
+  Widget _pageIcon(AbstractPage page) {
+    if (page.type == PageType.library) {
+      return const Icon(fluentIcons.FluentIcons.folder_24_regular);
+    }
+    if (page.type == PageType.shop) {
+      return const Icon(fluentIcons.FluentIcons.shopping_bag_24_regular);
+    }
+    return Image.asset(page.iconAsset);
+  }
 }
 
 class _NestedPageObserver extends NavigatorObserver {

@@ -2,7 +2,7 @@ enum PageType {
   play,
   library,
   host,
-  browser,
+  shop,
   backend,
   info,
   settings

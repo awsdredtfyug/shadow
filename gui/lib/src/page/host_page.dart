@@ -18,6 +18,7 @@ import 'package:reboot_launcher/src/messenger/overlay.dart';
 import 'package:reboot_launcher/src/pager/abstract_page.dart';
 import 'package:reboot_launcher/src/button/game_start_button.dart';
 import 'package:reboot_launcher/src/button/version_selector.dart';
+import 'package:reboot_launcher/src/page/shop_page.dart';
 
 final GlobalKey<OverlayTargetState> hostVersionOverlayTargetKey = GlobalKey();
 final GlobalKey<OverlayTargetState> hostInfoOverlayTargetKey = GlobalKey();
@@ -76,6 +77,7 @@ class _HostingPageState extends AbstractPageState<HostPage> {
   @override
   List<Widget> get settings => [
     _information,
+    _shopEditor,
     VersionSelector.buildTile(
         key: hostVersionOverlayTargetKey
     ),
@@ -84,6 +86,14 @@ class _HostingPageState extends AbstractPageState<HostPage> {
     _resetDefaults
   ];
 
+  SettingTile get _shopEditor => SettingTile(
+      icon: Icon(FluentIcons.shopping_bag_24_regular),
+      title: const Text("Item shop"),
+      subtitle: const Text("Update the local 12.41 shop"),
+      children: const [
+        ShopEditor()
+      ]
+  );
 
   SettingTile get _information => SettingTile(
       key: hostInfoTileKey,

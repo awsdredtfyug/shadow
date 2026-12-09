@@ -8,6 +8,7 @@ import 'package:reboot_launcher/src/util/translations.dart';
 import 'package:reboot_launcher/src/tile/setting_tile.dart';
 import 'package:reboot_launcher/src/message/data.dart';
 import 'package:reboot_launcher/src/messenger/overlay.dart';
+import 'package:reboot_launcher/src/messenger/info_bar.dart';
 import 'package:reboot_launcher/src/pager/abstract_page.dart';
 import 'package:reboot_launcher/src/button/game_start_button.dart';
 import 'package:reboot_launcher/src/button/version_selector.dart';
@@ -50,8 +51,67 @@ class _PlayPageState extends AbstractPageState<PlayPage> {
       key: gameVersionOverlayTargetKey
     ),
     _options,
+    _gameplay,
     _resetDefaults
   ];
+
+  SettingTile get _gameplay => SettingTile(
+      icon: Icon(FluentIcons.keyboard_24_regular),
+      title: const Text("Gameplay controls"),
+      subtitle: const Text("Configure edit controls for Fortnite"),
+      children: [
+        SettingTile(
+          icon: Icon(FluentIcons.arrow_hook_up_left_24_regular),
+          title: const Text("Confirm Edit on Release"),
+          subtitle: const Text("Confirm edits automatically when you release the edit key"),
+          content: Obx(() => ToggleSwitch(
+            checked: _gameController.confirmEditOnRelease.value,
+            onChanged: (value) => _gameController.confirmEditOnRelease.value = value,
+          )),
+        ),
+        SettingTile(
+          icon: Icon(FluentIcons.key_24_regular),
+          title: const Text("Alternate edit key 1"),
+          subtitle: const Text("Adds an alternate key for BuildingEdit"),
+          content: TextFormBox(
+            controller: _gameController.doubleEditKey,
+            placeholder: "F",
+          ),
+        ),
+        SettingTile(
+          icon: Icon(FluentIcons.key_24_regular),
+          title: const Text("Alternate edit key 2"),
+          subtitle: const Text("Adds another alternate key for BuildingEdit"),
+          content: TextFormBox(
+            controller: _gameController.doubleEditSecondKey,
+            placeholder: "E",
+          ),
+        ),
+        SettingTile(
+          icon: Icon(FluentIcons.save_24_regular),
+          title: const Text("Apply gameplay controls"),
+          subtitle: const Text(
+            "Writes edit key mappings to Fortnite's user config; this is not an edit macro",
+          ),
+          content: Button(
+            onPressed: _applyGameplaySettings,
+            child: const Text("Apply"),
+          ),
+        ),
+      ],
+  );
+
+  Future<void> _applyGameplaySettings() async {
+    try {
+      await _gameController.applyGameplaySettings();
+      showRebootInfoBar("Fortnite gameplay controls updated.");
+    } catch (error) {
+      showRebootInfoBar(
+        "Could not update Fortnite gameplay controls: $error",
+        severity: InfoBarSeverity.error,
+      );
+    }
+  }
 
   SettingTile get _options => SettingTile(
       icon: Icon(

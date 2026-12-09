@@ -14,12 +14,12 @@ import 'package:reboot_launcher/src/controller/dll_controller.dart';
 import 'package:reboot_launcher/src/controller/game_controller.dart';
 import 'package:reboot_launcher/src/controller/hosting_controller.dart';
 import 'package:reboot_launcher/src/controller/server_browser_controller.dart';
+import 'package:reboot_launcher/src/controller/shop_controller.dart';
 import 'package:reboot_launcher/src/controller/settings_controller.dart';
 import 'package:reboot_launcher/src/message/error.dart';
 import 'package:reboot_launcher/src/pager/pager.dart';
 import 'package:reboot_launcher/src/util/os.dart';
 import 'package:reboot_launcher/src/util/url_protocol.dart';
-import 'package:system_theme/system_theme.dart';
 import 'package:version/version.dart';
 import 'package:window_manager/window_manager.dart';
 
@@ -111,6 +111,10 @@ Future<void> _startApp() async {
         callable: () => Get.put(ServerBrowserController(), permanent: true),
         errorFormatter: (error) => "Cannot create browser controller: $error"
     );
+    await runCatching(
+        callable: () => Get.put(ShopController(), permanent: true),
+        errorFormatter: (error) => "Cannot create shop controller: $error"
+    );
     final settingsController = await runCatching(
         callable: () => Get.put(SettingsController(), permanent: true),
         errorFormatter: (error) => "Cannot create settings controller: $error"
@@ -122,7 +126,6 @@ Future<void> _startApp() async {
     await runCatching(
         callable: () async {
           try {
-            await SystemTheme.accentColor.load();
             await windowManager.ensureInitialized();
             await Window.initialize();
             if(settingsController != null) {
@@ -197,18 +200,36 @@ class _RebootApplicationState extends State<RebootApplication> {
         LocaleNamesLocalizationsDelegate()
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      themeMode: _settingsController.themeMode.value,
+      themeMode: ThemeMode.dark,
       debugShowCheckedModeBanner: false,
-      color: SystemTheme.accentColor.accent.toAccentColor(),
-      darkTheme: _createTheme(Brightness.dark),
-      theme: _createTheme(Brightness.light),
+      color: _pinkAccent,
+      darkTheme: _createTheme(),
+      theme: _createTheme(),
       home: const RebootPager()
   ));
 
-  FluentThemeData _createTheme(Brightness brightness) => FluentThemeData(
-      brightness: brightness,
-      accentColor: SystemTheme.accentColor.accent.toAccentColor(),
+  static const AccentColor _pinkAccent = AccentColor('normal', {
+    'lightest': Color(0xFFFFEEF5),
+    'lighter': Color(0xFFFFC5DA),
+    'light': Color(0xFFFF8DB9),
+    'normal': Color(0xFFFF4F9A),
+    'dark': Color(0xFFE52E7D),
+    'darker': Color(0xFFB91C5D),
+    'darkest': Color(0xFF790B3B)
+  });
+
+  FluentThemeData _createTheme() => FluentThemeData(
+      brightness: Brightness.dark,
+      accentColor: _pinkAccent,
       visualDensity: VisualDensity.standard,
-      scaffoldBackgroundColor: Colors.transparent
+      scaffoldBackgroundColor: const Color(0xFF09080B),
+      micaBackgroundColor: const Color(0xFF09080B),
+      acrylicFallbackColor: const Color(0xFF09080B),
+      buttonTheme: ButtonThemeData(
+        defaultButtonStyle: ButtonStyle(
+          backgroundColor: WidgetStateProperty.all(_pinkAccent),
+          foregroundColor: WidgetStateProperty.all(Colors.white),
+        ),
+      ),
   );
 }
