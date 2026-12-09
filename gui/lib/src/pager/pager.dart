@@ -292,23 +292,21 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
   Widget _buildBody() => Expanded(
     child: Padding(
         padding: EdgeInsets.only(
-            left: _kDefaultPadding,
+            left: _kDefaultPadding * 1.5,
             right: _kDefaultPadding * 2,
-            top: _kDefaultPadding,
-            bottom: _kDefaultPadding * 2
+            top: _kDefaultPadding * 1.5,
+            bottom: _kDefaultPadding * 1.5
         ),
         child: Column(
           children: [
             Expanded(
               child: ConstrainedBox(
-                constraints: BoxConstraints(
-                    maxWidth: 1000
-                ),
+                constraints: const BoxConstraints(maxWidth: 1100),
                 child: Center(
                   child: Column(
                     children: [
                       _buildBodyHeader(),
-                      const SizedBox(height: 24.0),
+                      const SizedBox(height: 20.0),
                       Expanded(
                           child: Stack(
                             fit: StackFit.loose,
@@ -359,41 +357,83 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
 
   Widget _buildBodyHeader() {
     final inactiveColor = Colors.grey[60];
-    return Align(
-      alignment: Alignment.centerLeft,
-      child: StreamBuilder(
-          stream: pagesController.stream,
-          builder: (context, _) {
-            final elements = <TextSpan>[];
-            final subPagesLength = currentPageStack.length;
-            final pagesLength = subPagesLength + 1;
-            elements.add(_buildBodyHeaderNestedPage(
-                name: currentPage.name,
-                index: 0,
-                length: pagesLength,
-                inactiveColor: inactiveColor
-            ));
-            for(var index = 0; index < subPagesLength; index++) {
-              elements.add(_buildBodyHeaderPageSeparator(inactiveColor));
-              elements.add(_buildBodyHeaderNestedPage(
-                  name: currentPageStack.elementAt(index),
-                  index: index + 1,
-                  length: pagesLength,
-                  inactiveColor: inactiveColor
-              ));
-            }
+    return StreamBuilder(
+      stream: pagesController.stream,
+      builder: (context, _) {
+        final elements = <TextSpan>[];
+        final subPagesLength = currentPageStack.length;
+        final pagesLength = subPagesLength + 1;
+        elements.add(_buildBodyHeaderNestedPage(
+            name: currentPage.name,
+            index: 0,
+            length: pagesLength,
+            inactiveColor: inactiveColor
+        ));
+        for(var index = 0; index < subPagesLength; index++) {
+          elements.add(_buildBodyHeaderPageSeparator(inactiveColor));
+          elements.add(_buildBodyHeaderNestedPage(
+              name: currentPageStack.elementAt(index),
+              index: index + 1,
+              length: pagesLength,
+              inactiveColor: inactiveColor
+          ));
+        }
 
-            return Text.rich(
-              TextSpan(
-                  children: elements
+        return Container(
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          decoration: BoxDecoration(
+            color: const Color(0xFF111014),
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(color: const Color(0x22FF4F9A)),
+          ),
+          child: Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  color: const Color(0x33FF4F9A),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: SizedBox.square(
+                  dimension: 24,
+                  child: _pageIcon(currentPage),
+                ),
               ),
-              style: TextStyle(
-                  fontSize: 32.0,
-                  fontWeight: FontWeight.w600
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      "PEBBIL  /  LAUNCHER",
+                      style: TextStyle(
+                        color: inactiveColor,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 1.3,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text.rich(
+                      TextSpan(children: elements),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            );
-          }
-      ),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -433,7 +473,7 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
   }
 
   Widget _buildLateralView() => Container(
-    width: 250,
+    width: 264,
     decoration: BoxDecoration(
       color: const Color(0xFF111014),
       border: Border(
@@ -443,15 +483,74 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        _buildBrand(),
         _autoSuggestBox,
-        const SizedBox(height: 12.0),
         _buildNavigationTrail(),
+        const Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20),
+          child: Divider(),
+        ),
         Obx(() {
           pageIndex.value;
           return ProfileWidget(
               overlayKey: profileOverlayKey
           );
         }),
+      ],
+    ),
+  );
+
+  Widget _buildBrand() => Padding(
+    padding: const EdgeInsets.fromLTRB(20, 22, 16, 10),
+    child: Row(
+      children: [
+        Container(
+          width: 42,
+          height: 42,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: const Color(0xFFFF4F9A),
+            borderRadius: BorderRadius.circular(13),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFFFF4F9A).withOpacity(0.25),
+                blurRadius: 16,
+                offset: const Offset(0, 5),
+              ),
+            ],
+          ),
+          child: const Text(
+            "P",
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 24,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              "PEBBIL",
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.4,
+              ),
+            ),
+            Text(
+              "GAME LAUNCHER",
+              style: TextStyle(
+                color: Colors.grey[80],
+                fontSize: 9,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 1.2,
+              ),
+            ),
+          ],
+        ),
       ],
     ),
   );
@@ -464,14 +563,37 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
         child: Scrollbar(
           child: ListView.separated(
             primary: true,
-            itemCount: pages.length,
-            separatorBuilder: (context, index) => const SizedBox(
-                height: 4.0
+            itemCount: pages.length + 2,
+            separatorBuilder: (context, index) => SizedBox(
+              height: index == 0 || index == 5 ? 10 : 4,
             ),
-            itemBuilder: (context, index) => _buildNavigationItem(pages[index]),
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return _buildNavigationLabel("PLAY");
+              }
+              if (index == 5) {
+                return _buildNavigationLabel("MORE");
+              }
+
+              final pageIndex = index < 5 ? index - 1 : index - 2;
+              return _buildNavigationItem(pages[pageIndex]);
+            },
           ),
         ),
       )
+  );
+
+  Widget _buildNavigationLabel(String label) => Padding(
+    padding: const EdgeInsets.only(left: 12, top: 8, bottom: 2),
+    child: Text(
+      label,
+      style: TextStyle(
+        color: Colors.grey[80],
+        fontSize: 10,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 1.2,
+      ),
+    ),
   );
 
   Widget _buildNavigationItem(AbstractPage page) {
