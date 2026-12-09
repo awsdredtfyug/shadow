@@ -1,7 +1,7 @@
 
-# Reboot Launcher
+# PEBBIL
 
-Welcome to the **Reboot Launcher**! 
+Welcome to **PEBBIL**!
 This is a GUI application developed as part of the **Reboot Project**.
 
 ## Getting Started
