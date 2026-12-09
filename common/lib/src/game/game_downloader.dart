@@ -219,15 +219,18 @@ Future<void> _startAriaServer() async {
     final process = await startProcess(
         executable: aria2c,
         args: [
-           "--max-connection-per-server=16",
-"--split=16",
-"--min-split-size=1M",
-"--max-download-limit=0",
-"--max-overall-download-limit=0",
-"--file-allocation=none",
-"--continue=true",
-"--max-tries=10",
-"--retry-wait=3",
+            "--enable-rpc=true",
+            "--rpc-listen-port=$_ariaPort",
+            "--rpc-listen-all=false",
+            "--max-connection-per-server=16",
+            "--split=16",
+            "--min-split-size=1M",
+            "--max-download-limit=0",
+            "--max-overall-download-limit=0",
+            "--file-allocation=none",
+            "--continue=true",
+            "--max-tries=10",
+            "--retry-wait=3",
         ],
         window: false
     );
@@ -244,20 +247,27 @@ Future<void> _startAriaServer() async {
 }
 
 Future<bool> _isAriaRunning() async {
+    final client = HttpClient()..findProxy = (_) => "DIRECT";
     try {
-        final statusRequestId = Uuid().toString().replaceAll("-", "");
-        final statusRequest = {
+        final request = await client.postUrl(_ariaEndpoint)
+            .timeout(const Duration(seconds: 3));
+        request.headers.contentType = ContentType.json;
+        request.write(jsonEncode({
             "jsonrpc": "2.0",
-            "id": statusRequestId,
+            "id": "pebbil",
             "method": "aria2.getVersion",
-            "params": [
-
-            ]
-        };
-        final response = await http.post(_ariaEndpoint, body: jsonEncode(statusRequest));
-        return response.statusCode == 200;
-    }catch(_) {
+            "params": []
+        }));
+        final response = await request.close()
+            .timeout(const Duration(seconds: 3));
+        final body = await response.transform(utf8.decoder).join()
+            .timeout(const Duration(seconds: 3));
+        final data = jsonDecode(body);
+        return response.statusCode == 200 && data is Map && data["result"] != null;
+    } catch (_) {
         return false;
+    } finally {
+        client.close(force: true);
     }
 }
 
