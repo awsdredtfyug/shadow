@@ -118,7 +118,7 @@ class _SettingsPageState extends AbstractPageState<SettingsPage> {
 
   Widget get _internalFilesServerType => SettingTile(
       icon: Icon(
-          FluentIcons.games_24_regular
+          FluentIcons.folder_24_regular
       ),
       title: Text(translations.settingsServerTypeName),
       subtitle: Text(translations.settingsServerTypeDescription),

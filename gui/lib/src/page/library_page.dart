@@ -148,7 +148,7 @@ class _LibraryPageState extends AbstractPageState<LibraryPage> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Icon(
-                FluentIcons.games_24_regular,
+                FluentIcons.folder_24_regular,
                 size: 44,
                 color: FluentTheme.of(context).accentColor,
               ),
@@ -199,7 +199,7 @@ class _LibraryPageState extends AbstractPageState<LibraryPage> {
             Row(
               children: [
                 Icon(
-                  FluentIcons.games_24_regular,
+                  FluentIcons.folder_24_regular,
                   color: selected ? theme.accentColor : null,
                 ),
                 const SizedBox(width: 10),

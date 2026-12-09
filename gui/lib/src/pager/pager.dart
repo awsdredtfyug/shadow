@@ -14,6 +14,7 @@ import 'package:reboot_launcher/src/controller/hosting_controller.dart';
 import 'package:reboot_launcher/src/controller/server_browser_controller.dart';
 import 'package:reboot_launcher/src/controller/settings_controller.dart';
 import 'package:reboot_launcher/src/pager/page_suggestion.dart';
+import 'package:reboot_launcher/src/pager/page_type.dart';
 import 'package:reboot_launcher/src/util/matchmaker.dart';
 import 'package:reboot_launcher/src/util/os.dart';
 import 'package:reboot_launcher/src/util/translations.dart';
@@ -521,7 +522,7 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
                 SizedBox.square(
                   dimension: 24,
                   child: page.type == PageType.library
-                      ? const Icon(FluentIcons.games_24_regular)
+                      ? const Icon(FluentIcons.folder_24_regular)
                       : Image.asset(page.iconAsset),
                 ),
                 const SizedBox(width: 12.0),
@@ -545,19 +546,26 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
         placeholder: translations.find,
         focusNode: _searchFocusNode,
         selectionHeightStyle: BoxHeightStyle.max,
-        itemBuilder: (context, item) => ListTile(
-            onPressed: () {
-              pageIndex.value = item.value.pageIndex;
-              _searchController.clear();
-              _searchFocusNode.unfocus();
-            },
-            leading: item.child,
-            title: Text(
-                item.value.name,
-                overflow: TextOverflow.clip,
-                maxLines: 1
-            )
-        ),
+        itemBuilder: (context, item) {
+          final suggestion = item.value;
+          if (suggestion == null) {
+            return const SizedBox.shrink();
+          }
+
+          return ListTile(
+              onPressed: () {
+                pageIndex.value = suggestion.pageIndex;
+                _searchController.clear();
+                _searchFocusNode.unfocus();
+              },
+              leading: item.child,
+              title: Text(
+                  suggestion.name,
+                  overflow: TextOverflow.clip,
+                  maxLines: 1
+              )
+          );
+        },
         items: _suggestedItems,
         autofocus: true,
         trailingIcon: IgnorePointer(
@@ -576,7 +584,7 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
     final pageIcon = SizedBox.square(
         dimension: 24,
         child: page.type == PageType.library
-            ? const Icon(FluentIcons.games_24_regular)
+            ? const Icon(FluentIcons.folder_24_regular)
             : Image.asset(page.iconAsset)
     );
     final results = <AutoSuggestBoxItem<PageSuggestion>>[];

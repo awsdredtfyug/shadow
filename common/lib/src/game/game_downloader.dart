@@ -18,6 +18,10 @@ const String kRebootBelowS20DownloadUrl =
     "https://fortforge.co.uk/builds";
 const String kRebootAboveS20DownloadUrl =
     "https://fortforge.co.uk/builds";
+const String _kRebootBelowS20FallbackDownloadUrl =
+    "https://github.com/Auties00/reboot_launcher/raw/master/gui/dependencies/dlls/RebootFallback.zip";
+const String _kRebootAboveS20FallbackDownloadUrl =
+    "https://github.com/Auties00/reboot_launcher/raw/master/gui/dependencies/dlls/RebootS20Fallback.zip";
 
 const String kStopBuildDownloadSignal = "kill";
 
