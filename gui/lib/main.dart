@@ -208,7 +208,7 @@ class _RebootApplicationState extends State<RebootApplication> {
       home: const RebootPager()
   ));
 
-  static const AccentColor _pinkAccent = AccentColor('normal', {
+  static final AccentColor _pinkAccent = AccentColor('normal', {
     'lightest': Color(0xFFFFEEF5),
     'lighter': Color(0xFFFFC5DA),
     'light': Color(0xFFFF8DB9),
