@@ -195,7 +195,7 @@ class _RebootApplicationState extends State<RebootApplication> {
   @override
   Widget build(BuildContext context) => Obx(() => FluentApp(
       locale: Locale(_settingsController.language.value),
-      localizationsDelegates: const [
+      localizationsDelegates: [
         ...AppLocalizations.localizationsDelegates,
         LocaleNamesLocalizationsDelegate()
       ],
