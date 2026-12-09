@@ -27,8 +27,8 @@ const String _kRebootAboveS20FallbackDownloadUrl =
 const String kStopBuildDownloadSignal = "kill";
 
 final int _ariaPort = 6800;
-final Uri _ariaEndpoint = Uri.parse('http://localhost:$_ariaPort/jsonrpc');
-final Duration _ariaMaxSpawnTime = const Duration(seconds: 10);
+final Uri _ariaEndpoint = Uri.parse('http://127.0.0.1:$_ariaPort/jsonrpc');
+final Duration _ariaMaxSpawnTime = const Duration(seconds: 60);
 final RegExp _rarProgressRegex = RegExp("^((100)|(\\d{1,2}(.\\d*)?))%\$");
 final List<GameBuild> downloadableBuilds = [
     GameBuild(gameVersion: "1.7.2", link: "https://fortforge.co.uk/builds", available: false),
@@ -136,7 +136,7 @@ Future<void> downloadArchiveBuild(GameBuildDownloadOptions options) async {
             try {
                 final statusRequestId = Uuid().toString().replaceAll("-", "");
                 final statusRequest = {
-                    "jsonrcp": "2.0",
+                    "jsonrpc": "2.0",
                     "id": statusRequestId,
                     "method": "aria2.tellStatus",
                     "params": [
@@ -219,14 +219,12 @@ Future<void> _startAriaServer() async {
     final process = await startProcess(
         executable: aria2c,
         args: [
-            "--max-connection-per-server=${Platform.numberOfProcessors}",
-            "--split=${Platform.numberOfProcessors}",
+            "--max-connection-per-server=8",
+            "--split=8",
             "--enable-rpc",
-            "--rpc-listen-all=true",
-            "--rpc-allow-origin-all",
+            "--rpc-listen-all=false",
             "--rpc-listen-port=$_ariaPort",
             "--file-allocation=none",
-            "--check-certificate=false"
         ],
         window: false
     );
@@ -246,7 +244,7 @@ Future<bool> _isAriaRunning() async {
     try {
         final statusRequestId = Uuid().toString().replaceAll("-", "");
         final statusRequest = {
-            "jsonrcp": "2.0",
+            "jsonrpc": "2.0",
             "id": statusRequestId,
             "method": "aria2.getVersion",
             "params": [
@@ -265,7 +263,7 @@ Future<String> _startAriaDownload(GameBuildDownloadOptions options, File outputF
     try {
         final addDownloadRequestId = Uuid().toString().replaceAll("-", "");
         final addDownloadRequest = {
-            "jsonrcp": "2.0",
+            "jsonrpc": "2.0",
             "id": addDownloadRequestId,
             "method": "aria2.addUri",
             "params": [
@@ -293,7 +291,7 @@ Future<void> _stopAriaDownload(String downloadId) async {
     try {
         final addDownloadRequestId = Uuid().toString().replaceAll("-", "");
         final addDownloadRequest = {
-            "jsonrcp": "2.0",
+            "jsonrpc": "2.0",
             "id": addDownloadRequestId,
             "method": "aria2.forceRemove",
             "params": [
