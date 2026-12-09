@@ -47,8 +47,8 @@ class _ProfileWidgetState extends State<ProfileWidget> {
             child: Row(
               children: [
                 Container(
-                    width: 64,
-                    height: 64,
+                    width: 44,
+                    height: 44,
                     decoration: const BoxDecoration(
                         shape: BoxShape.circle
                     ),
@@ -57,26 +57,30 @@ class _ProfileWidgetState extends State<ProfileWidget> {
                 const SizedBox(
                   width: 12.0,
                 ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                        _usernameLabel,
-                        textAlign: TextAlign.start,
-                        style: const TextStyle(
-                            fontWeight: FontWeight.w600
-                        ),
-                        maxLines: 1
-                    ),
-                    Text(
-                        _emailLabel,
-                        textAlign: TextAlign.start,
-                        style: const TextStyle(
-                            fontWeight: FontWeight.w100
-                        ),
-                        maxLines: 1
-                    )
-                  ],
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                          _usernameLabel,
+                          textAlign: TextAlign.start,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w600
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis
+                      ),
+                      Text(
+                          _emailLabel,
+                          textAlign: TextAlign.start,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.w100
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis
+                      )
+                    ],
+                  ),
                 )
               ],
             ),

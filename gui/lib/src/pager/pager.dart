@@ -444,15 +444,15 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        _autoSuggestBox,
+        const SizedBox(height: 12.0),
+        _buildNavigationTrail(),
         Obx(() {
           pageIndex.value;
           return ProfileWidget(
               overlayKey: profileOverlayKey
           );
         }),
-        _autoSuggestBox,
-        const SizedBox(height: 12.0),
-        _buildNavigationTrail()
       ],
     ),
   );
