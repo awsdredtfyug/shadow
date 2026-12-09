@@ -1,5 +1,6 @@
 enum PageType {
   play,
+  library,
   host,
   browser,
   backend,

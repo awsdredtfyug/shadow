@@ -432,8 +432,13 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
   );
   }
 
-  Widget _buildLateralView() => SizedBox(
-    width: 310,
+  Widget _buildLateralView() => Container(
+    width: 270,
+    decoration: BoxDecoration(
+      border: Border(
+        right: BorderSide(color: Colors.grey.withOpacity(0.2)),
+      ),
+    ),
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -500,9 +505,24 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
             ),
             child: Row(
               children: [
+                SizedBox(
+                  width: 3,
+                  height: 22,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: pageIndex.value == index
+                          ? FluentTheme.of(context).accentColor
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 5),
                 SizedBox.square(
-                    dimension: 24,
-                    child: Image.asset(page.iconAsset)
+                  dimension: 24,
+                  child: page.type == PageType.library
+                      ? const Icon(FluentIcons.games_24_regular)
+                      : Image.asset(page.iconAsset),
                 ),
                 const SizedBox(width: 12.0),
                 Text(page.name)
@@ -555,7 +575,9 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
   List<AutoSuggestBoxItem<PageSuggestion>> get _suggestedItems => pages.mapMany((page) {
     final pageIcon = SizedBox.square(
         dimension: 24,
-        child: Image.asset(page.iconAsset)
+        child: page.type == PageType.library
+            ? const Icon(FluentIcons.games_24_regular)
+            : Image.asset(page.iconAsset)
     );
     final results = <AutoSuggestBoxItem<PageSuggestion>>[];
     results.add(AutoSuggestBoxItem(

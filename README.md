@@ -1,8 +1,10 @@
-![Banner](https://i.imgur.com/p0P4tcI.png)
+![PEBBIL](https://i.ibb.co/nsKTQYh2/6f41b04f-331a-4ff3-876b-3c9509815832.png)
+
+# PEBBIL
 
 ![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/Auties00/Reboot-Launcher/total)
 
-GUI and CLI Launcher for [Project Reboot](https://github.com/Milxnor/Project-Reboot-3.0/)
+PEBBIL GUI and CLI launcher for [Project Reboot](https://github.com/Milxnor/Project-Reboot-3.0/)
 
 Join our [Discord](https://discord.gg/rebootmp)
 

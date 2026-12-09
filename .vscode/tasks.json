@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Open Terminal",
+			"type": "shell",
+			"command": "bash",
+			"args": [
+				"-l"
+			],
+			"isBackground": false,
+			"group": "build"
+		}
+	]
+}

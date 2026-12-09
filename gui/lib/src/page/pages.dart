@@ -10,6 +10,7 @@ import 'package:reboot_launcher/src/page/browser_page.dart';
 import 'package:reboot_launcher/src/page/host_page.dart';
 import 'package:reboot_launcher/src/page/info_page.dart';
 import 'package:reboot_launcher/src/pager/abstract_page.dart';
+import 'package:reboot_launcher/src/page/library_page.dart';
 import 'package:reboot_launcher/src/page/play_page.dart';
 import 'package:reboot_launcher/src/page/settings_page.dart';
 import 'package:reboot_launcher/src/messenger/info_bar_area.dart';
@@ -19,6 +20,7 @@ bool hitBack = false;
 
 final List<AbstractPage> pages = [
   const PlayPage(),
+  const LibraryPage(),
   const HostPage(),
   const BrowsePage(),
   const BackendPage(),
