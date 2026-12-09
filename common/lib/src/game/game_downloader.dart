@@ -219,12 +219,15 @@ Future<void> _startAriaServer() async {
     final process = await startProcess(
         executable: aria2c,
         args: [
-            "--max-connection-per-server=8",
-            "--split=8",
-            "--enable-rpc",
-            "--rpc-listen-all=false",
-            "--rpc-listen-port=$_ariaPort",
-            "--file-allocation=none",
+           "--max-connection-per-server=16",
+"--split=16",
+"--min-split-size=1M",
+"--max-download-limit=0",
+"--max-overall-download-limit=0",
+"--file-allocation=none",
+"--continue=true",
+"--max-tries=10",
+"--retry-wait=3",
         ],
         window: false
     );
