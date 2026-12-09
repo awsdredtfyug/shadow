@@ -5,6 +5,8 @@ import 'package:reboot_common/common.dart';
 import 'package:reboot_launcher/src/button/game_start_button.dart';
 import 'package:reboot_launcher/src/button/version_selector.dart';
 import 'package:reboot_launcher/src/controller/game_controller.dart';
+import 'package:reboot_launcher/src/messenger/dialog.dart';
+import 'package:reboot_launcher/src/messenger/info_bar.dart';
 import 'package:reboot_launcher/src/pager/abstract_page.dart';
 import 'package:reboot_launcher/src/pager/page_type.dart';
 import 'package:reboot_launcher/src/util/translations.dart';
@@ -227,6 +229,13 @@ class _LibraryPageState extends AbstractPageState<LibraryPage> {
                     style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
                 ),
+                IconButton(
+                  onPressed: () => _deleteVersion(version),
+                  icon: const Icon(
+                    FluentIcons.delete_24_regular,
+                    size: 18,
+                  ),
+                ),
                 if (selected)
                   Icon(
                     FluentIcons.checkmark_circle_24_filled,
@@ -253,5 +262,51 @@ class _LibraryPageState extends AbstractPageState<LibraryPage> {
         ),
       ),
     );
+  }
+
+  Future<void> _deleteVersion(GameVersion version) async {
+    if (_gameController.started.value) {
+      showRebootInfoBar(
+        "Close Fortnite before deleting an installed version.",
+        severity: InfoBarSeverity.warning,
+      );
+      return;
+    }
+
+    final confirmed = await showRebootDialog<bool>(
+      builder: (context) => ContentDialog(
+        title: const Text("Delete download?"),
+        content: Text(
+          "This will permanently delete ${version.name} (${version.gameVersion}) "
+          "and its files from ${version.location.path}.",
+        ),
+        actions: [
+          DialogButton(
+            type: ButtonType.secondary,
+            text: "Cancel",
+            onTap: () => Navigator.of(context).pop(false),
+          ),
+          DialogButton(
+            type: ButtonType.primary,
+            text: "Delete download",
+            onTap: () => Navigator.of(context).pop(true),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) {
+      return;
+    }
+
+    if (await version.location.exists() && !await delete(version.location)) {
+      showRebootInfoBar(
+        "Could not delete ${version.location.path}. The download remains in your library.",
+        severity: InfoBarSeverity.error,
+      );
+      return;
+    }
+
+    _gameController.removeVersion(version);
+    showRebootInfoBar("${version.name} was deleted.");
   }
 }

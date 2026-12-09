@@ -93,10 +93,19 @@ class GameController extends GetxController {
 
   void removeVersion(GameVersion version) {
     final index = versions.value.indexOf(version);
+    if (index == -1) {
+      return;
+    }
+
+    final wasSelected = selectedVersion.value == version;
     versions.update((val) => val?.removeAt(index));
-    if(hasNoVersions) {
+    if (!wasSelected) {
+      return;
+    }
+
+    if (hasNoVersions) {
       selectedVersion.value = null;
-    }else {
+    } else {
       selectedVersion.value = versions.value.elementAt(max(0, index - 1));
     }
   }
