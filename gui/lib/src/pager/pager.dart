@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:ui';
 
 import 'package:fluent_ui/fluent_ui.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart' as fluentIcons show FluentIcons;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart' show MaterialPage;
 import 'package:get/get.dart';
@@ -522,7 +523,7 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
                 SizedBox.square(
                   dimension: 24,
                   child: page.type == PageType.library
-                      ? const Icon(FluentIcons.folder_24_regular)
+                      ? const Icon(fluentIcons.FluentIcons.folder_24_regular)
                       : Image.asset(page.iconAsset),
                 ),
                 const SizedBox(width: 12.0),
@@ -584,7 +585,7 @@ class _RebootPagerState extends State<RebootPager> with WindowListener, Automati
     final pageIcon = SizedBox.square(
         dimension: 24,
         child: page.type == PageType.library
-            ? const Icon(FluentIcons.folder_24_regular)
+            ? const Icon(fluentIcons.FluentIcons.folder_24_regular)
             : Image.asset(page.iconAsset)
     );
     final results = <AutoSuggestBoxItem<PageSuggestion>>[];
