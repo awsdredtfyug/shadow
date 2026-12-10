@@ -49,7 +49,7 @@ Stream<AuthBackendResult> startAuthBackend({
       return;
     }
 
-    if ((type != AuthBackendType.local || port != kDefaultBackendPort.toString()) && !(await isAuthBackendPortFree())) {
+    if (type == AuthBackendType.embedded && !(await isAuthBackendPortFree())) {
       yield AuthBackendResult(AuthBackendResultType.startFreeingPort);
       final result = await freeAuthBackendPort();
       if(!result) {
@@ -61,10 +61,29 @@ Stream<AuthBackendResult> startAuthBackend({
     }
 
     switch(type){
-      case AuthBackendType.embedded:
-        process = await _startEmbedded(detached, onError: onError);
-        yield AuthBackendResult(AuthBackendResultType.startedImplementation, implementation: AuthBackendImplementation(process: process));
-        break;
+     case AuthBackendType.remote:
+  yield AuthBackendResult(AuthBackendResultType.startPingingRemote);
+
+  final uriResult = await _ping(host, portNumber);
+
+  if (uriResult == null) {
+    yield AuthBackendResult(AuthBackendResultType.startPingError);
+    return;
+  }
+
+  if (isLocalHost(host) &&
+      portNumber == kDefaultBackendPort) {
+    yield AuthBackendResult(AuthBackendResultType.startSuccess);
+    return;
+  }
+
+  server = await _startRemote(uriResult.replace(path: ""));
+
+  yield AuthBackendResult(
+    AuthBackendResultType.startedImplementation,
+    implementation: AuthBackendImplementation(server: server)
+  );
+  break;
       case AuthBackendType.remote:
         yield AuthBackendResult(AuthBackendResultType.startPingingRemote);
         final uriResult = await _ping(host, portNumber);
