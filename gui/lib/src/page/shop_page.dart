@@ -114,7 +114,7 @@ class _ShopItemCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF1A171D),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0x33FF4F9A)),
+        border: Border.all(color: const Color(0x333296FF)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

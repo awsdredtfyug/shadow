@@ -28,10 +28,10 @@ void main(List<String> args) async {
   useDefaultPath = true;
 
   print("""
-🎮 PEBBIL
+🎮 SHARK
 🔥 Launch, manage, and play Fortnite using Project Reboot!
 🚀 Developed by Auties00 - Version 10.0.7
-""".green());
+""".blue());
 
   final parser = ConsoleParser(
       commands: [

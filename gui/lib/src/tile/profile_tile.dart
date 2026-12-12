@@ -34,7 +34,7 @@ class _ProfileWidgetState extends State<ProfileWidget> {
           margin: const EdgeInsets.all(10.0),
           decoration: BoxDecoration(
               color: const Color(0xFF1A171D),
-              border: Border.all(color: const Color(0x22FF4F9A)),
+              border: Border.all(color: const Color(0x223296FF)),
               borderRadius: const BorderRadius.all(Radius.circular(12.0))
           ),
           child: Padding(

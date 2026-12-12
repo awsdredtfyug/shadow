@@ -102,10 +102,10 @@ final List<GameBuild> downloadableBuilds = [
     GameBuild(gameVersion: "11.31", link: "https://builds.rebootfn.org/11.31.rar", available: false),
     GameBuild(gameVersion: "12.00", link: "https://builds.rebootfn.org/12.00.rar", available: false),
     GameBuild(gameVersion: "12.21", link: "https://builds.rebootfn.org/12.21.zip", available: false),
-    GameBuild(gameVersion: "Fortnite 12.41", link: "http://cdn.cbn.lol/12.41", available: true),
+    GameBuild(gameVersion: "Fortnite 12.41", link: "http://cdn.cbn.lol/12.41", available: false),
     GameBuild(gameVersion: "12.50", link: "https://builds.rebootfn.org/12.50.zip", available: false),
     GameBuild(gameVersion: "12.61", link: "https://builds.rebootfn.org/12.61.zip", available: false),
-    GameBuild(gameVersion: "13.00", link: "https://builds.rebootfn.org/13.00.rar", available: false),
+    GameBuild(gameVersion: "13.00", link: "https://archive.org/download/fortnite-cl-13715544/Fortnite-cl-13715544.7z", available: true),
     GameBuild(gameVersion: "13.40", link: "https://builds.rebootfn.org/13.40.zip", available: false),
     GameBuild(gameVersion: "14.00", link: "https://builds.rebootfn.org/14.00.rar", available: false),
     GameBuild(gameVersion: "14.40", link: "https://builds.rebootfn.org/14.40.rar", available: false),
@@ -254,7 +254,7 @@ Future<bool> _isAriaRunning() async {
         request.headers.contentType = ContentType.json;
         request.write(jsonEncode({
             "jsonrpc": "2.0",
-            "id": "pebbil",
+            "id": "shark",
             "method": "aria2.getVersion",
             "params": []
         }));

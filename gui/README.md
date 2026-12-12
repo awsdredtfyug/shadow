@@ -1,7 +1,7 @@
 
-# PEBBIL
+# SHARK
 
-Welcome to **PEBBIL**!
+Welcome to **SHARK**!
 This is a GUI application developed as part of the **Reboot Project**.
 
 ## Getting Started

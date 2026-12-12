@@ -70,7 +70,7 @@ Future<void> _startApp() async {
     );
     await runCatching(
         callable: () => localNotifier.setup(
-            appName: 'PEBBIL',
+            appName: 'SHARK',
             shortcutPolicy: ShortcutPolicy.ignore
         ),
         errorFormatter: (error) => "Cannot create installation directory: $error"
@@ -148,7 +148,7 @@ Future<void> _startApp() async {
             if(isWin11) {
               await Window.setEffect(
                   effect: WindowEffect.acrylic,
-                  color: Colors.green,
+                  color: const Color(0xFF3296FF),
                   dark: isDarkMode
               );
             }
@@ -202,32 +202,32 @@ class _RebootApplicationState extends State<RebootApplication> {
       supportedLocales: AppLocalizations.supportedLocales,
       themeMode: ThemeMode.dark,
       debugShowCheckedModeBanner: false,
-      color: _pinkAccent,
+      color: _blueAccent,
       darkTheme: _createTheme(),
       theme: _createTheme(),
       home: const RebootPager()
   ));
 
-  static final AccentColor _pinkAccent = AccentColor('normal', {
-    'lightest': Color(0xFFFFEEF5),
-    'lighter': Color(0xFFFFC5DA),
-    'light': Color(0xFFFF8DB9),
-    'normal': Color(0xFFFF4F9A),
-    'dark': Color(0xFFE52E7D),
-    'darker': Color(0xFFB91C5D),
-    'darkest': Color(0xFF790B3B)
+  static final AccentColor _blueAccent = AccentColor('normal', {
+    'lightest': Color(0xFFEAF4FF),
+    'lighter': Color(0xFFB8DCFF),
+    'light': Color(0xFF78B9FF),
+    'normal': Color(0xFF3296FF),
+    'dark': Color(0xFF1675D1),
+    'darker': Color(0xFF0D559E),
+    'darkest': Color(0xFF073766)
   });
 
   FluentThemeData _createTheme() => FluentThemeData(
       brightness: Brightness.dark,
-      accentColor: _pinkAccent,
+      accentColor: _blueAccent,
       visualDensity: VisualDensity.standard,
       scaffoldBackgroundColor: const Color(0xFF09080B),
       micaBackgroundColor: const Color(0xFF09080B),
       acrylicFallbackColor: const Color(0xFF09080B),
       buttonTheme: ButtonThemeData(
         defaultButtonStyle: ButtonStyle(
-          backgroundColor: WidgetStateProperty.all(_pinkAccent),
+          backgroundColor: WidgetStateProperty.all(_blueAccent),
           foregroundColor: WidgetStateProperty.all(Colors.white),
         ),
       ),
