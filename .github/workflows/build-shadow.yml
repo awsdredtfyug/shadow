@@ -4,8 +4,8 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - main
       - master
+      - main
 
 jobs:
   build-windows:
@@ -34,18 +34,17 @@ jobs:
       - name: Enable Windows Desktop
         run: flutter config --enable-windows-desktop
 
-      - name: Check Flutter
-        run: flutter doctor -v
-
       - name: Install dependencies
+        working-directory: gui
         run: flutter pub get
 
       - name: Build Shadow Launcher
+        working-directory: gui
         run: flutter build windows --release
 
       - name: Upload Shadow Launcher
         uses: actions/upload-artifact@v4
         with:
           name: Shadow-Launcher-Windows
-          path: build/windows/x64/runner/Release/
+          path: gui/build/windows/x64/runner/Release/
           if-no-files-found: error
